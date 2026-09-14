@@ -16,22 +16,18 @@
 
         :root {
             --green: #39ff14;
-            --green-dark: #19b800;
+            --green-dark: #20c900;
             --black: #050505;
-            --dark: #0d0d0d;
-            --card: #111111;
-            --border: #242424;
-            --text: #ffffff;
-            --muted: #999999;
+            --card: rgba(10, 10, 10, 0.95);
+            --border: rgba(57, 255, 20, 0.25);
         }
 
         body {
             font-family: Arial, Helvetica, sans-serif;
             background:
-                radial-gradient(circle at top, rgba(57, 255, 20, 0.13), transparent 35%),
-                linear-gradient(rgba(0,0,0,0.86), rgba(0,0,0,0.96)),
-                #050505;
-            color: var(--text);
+                radial-gradient(circle at top, rgba(57,255,20,0.10), transparent 35%),
+                linear-gradient(180deg, #030303, #080808 50%, #020202);
+            color: white;
             min-height: 100vh;
         }
 
@@ -46,14 +42,14 @@
             letter-spacing: 3px;
             color: var(--green);
             text-shadow:
-                0 0 8px rgba(57,255,20,0.9),
-                0 0 25px rgba(57,255,20,0.65),
-                0 0 50px rgba(57,255,20,0.3);
+                0 0 10px rgba(57,255,20,0.8),
+                0 0 30px rgba(57,255,20,0.45),
+                0 0 60px rgba(57,255,20,0.2);
         }
 
         .subtitle {
             margin-top: 10px;
-            color: #cccccc;
+            color: #aaa;
             font-size: 18px;
             letter-spacing: 5px;
         }
@@ -66,17 +62,18 @@
 
         .server-card,
         .info,
+        .players-card,
         .vip-card {
-            background: rgba(12,12,12,0.96);
+            background: var(--card);
             border: 1px solid var(--border);
             border-radius: 15px;
+            padding: 30px;
             box-shadow:
-                0 0 35px rgba(0,0,0,0.8),
-                inset 0 0 20px rgba(57,255,20,0.015);
+                0 0 30px rgba(0,0,0,0.8),
+                inset 0 0 25px rgba(57,255,20,0.025);
         }
 
         .server-card {
-            padding: 35px;
             text-align: center;
         }
 
@@ -87,21 +84,33 @@
         }
 
         .server-ip {
-            color: #aaaaaa;
+            color: #999;
             font-size: 16px;
             margin-bottom: 25px;
+            cursor: pointer;
+        }
+
+        .server-ip:hover {
+            color: var(--green);
         }
 
         .status {
             display: inline-block;
-            padding: 9px 22px;
+            padding: 9px 20px;
             border-radius: 30px;
-            background: rgba(57,255,20,0.08);
-            border: 1px solid var(--green);
-            color: var(--green);
             font-weight: bold;
             margin-bottom: 30px;
-            box-shadow: 0 0 15px rgba(57,255,20,0.2);
+            border: 1px solid var(--green);
+            color: var(--green);
+            background: rgba(57,255,20,0.10);
+            box-shadow: 0 0 15px rgba(57,255,20,0.12);
+        }
+
+        .status.offline {
+            color: #ff3333;
+            border-color: #ff3333;
+            background: rgba(255,0,0,0.08);
+            box-shadow: 0 0 15px rgba(255,0,0,0.10);
         }
 
         .stats {
@@ -113,22 +122,15 @@
         }
 
         .stat {
-            min-width: 170px;
-            background: #151515;
-            border: 1px solid #292929;
+            min-width: 180px;
+            background: #101010;
+            border: 1px solid #242424;
             border-radius: 10px;
             padding: 20px;
-            transition: 0.25s;
-        }
-
-        .stat:hover {
-            border-color: var(--green);
-            box-shadow: 0 0 15px rgba(57,255,20,0.15);
-            transform: translateY(-2px);
         }
 
         .stat-title {
-            color: #888888;
+            color: #777;
             font-size: 13px;
             margin-bottom: 8px;
             text-transform: uppercase;
@@ -138,6 +140,10 @@
             font-size: 22px;
             font-weight: bold;
             color: white;
+        }
+
+        .players-number {
+            color: var(--green);
         }
 
         .buttons {
@@ -153,121 +159,116 @@
             border-radius: 8px;
             text-decoration: none;
             font-weight: bold;
-            color: #000000;
+            color: #000;
             background: var(--green);
             border: 1px solid var(--green);
             transition: 0.25s;
-            box-shadow: 0 0 12px rgba(57,255,20,0.25);
+            box-shadow: 0 0 15px rgba(57,255,20,0.18);
         }
 
         .button:hover {
-            background: #70ff55;
+            background: #6aff4d;
             transform: translateY(-2px);
-            box-shadow:
-                0 0 15px rgba(57,255,20,0.6),
-                0 0 35px rgba(57,255,20,0.25);
+            box-shadow: 0 0 25px rgba(57,255,20,0.45);
         }
 
         .button.discord {
-            background: #111111;
             color: white;
-            border-color: #555555;
+            background: #5865f2;
+            border-color: #7280ff;
             box-shadow: none;
         }
 
         .button.discord:hover {
-            background: #1b1b1b;
-            color: var(--green);
-            border-color: var(--green);
-            box-shadow: 0 0 18px rgba(57,255,20,0.25);
+            background: #7280ff;
+            box-shadow: 0 0 20px rgba(88,101,242,0.5);
         }
 
-        .info {
+        .info,
+        .vip-card,
+        .players-card {
             margin-top: 25px;
-            padding: 30px;
         }
 
-        .info h2 {
+        .info h2,
+        .vip-card h2,
+        .players-card h2 {
             color: var(--green);
             margin-bottom: 15px;
-            text-shadow: 0 0 10px rgba(57,255,20,0.35);
         }
 
         .info p {
-            color: #bbbbbb;
+            color: #bbb;
             line-height: 1.7;
         }
 
         .vip-card {
-            margin-top: 25px;
-            padding: 35px;
             text-align: center;
-            border-color: rgba(57,255,20,0.45);
-            background:
-                radial-gradient(circle at center, rgba(57,255,20,0.08), transparent 60%),
-                #0b0b0b;
-        }
-
-        .vip-title {
-            color: var(--green);
-            font-size: 30px;
-            font-weight: 900;
-            text-shadow:
-                0 0 10px rgba(57,255,20,0.7),
-                0 0 25px rgba(57,255,20,0.3);
-            margin-bottom: 10px;
         }
 
         .vip-free {
             display: inline-block;
-            margin: 10px 0 18px;
+            color: var(--green);
+            border: 1px solid var(--green);
             padding: 8px 18px;
-            border-radius: 30px;
-            background: var(--green);
-            color: #000000;
-            font-weight: 900;
-            box-shadow: 0 0 20px rgba(57,255,20,0.45);
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(57,255,20,0.15);
         }
 
         .vip-card p {
-            color: #bbbbbb;
+            color: #bbb;
             line-height: 1.7;
-            max-width: 650px;
-            margin: auto;
         }
 
-        .vip-features {
-            margin-top: 20px;
+        .players-list {
             display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        .vip-feature {
-            background: #151515;
-            border: 1px solid #292929;
-            padding: 10px 15px;
+        .player {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #101010;
+            border: 1px solid #222;
             border-radius: 8px;
-            color: #dddddd;
+            padding: 12px 15px;
         }
 
-        .vip-feature span {
+        .player-name {
+            color: white;
+            font-weight: bold;
+        }
+
+        .player-score {
             color: var(--green);
+        }
+
+        .no-players {
+            text-align: center;
+            color: #777;
+            padding: 10px;
+        }
+
+        .last-update {
+            margin-top: 15px;
+            text-align: center;
+            color: #555;
+            font-size: 12px;
         }
 
         footer {
             text-align: center;
-            padding: 45px 20px;
-            color: #666666;
+            padding: 40px 20px;
+            color: #555;
             font-size: 13px;
         }
 
-        footer strong {
-            color: var(--green);
-        }
-
         @media (max-width: 600px) {
+
             .logo {
                 font-size: 34px;
             }
@@ -278,6 +279,7 @@
 
             .server-card,
             .info,
+            .players-card,
             .vip-card {
                 padding: 25px 15px;
             }
@@ -300,33 +302,39 @@
 
     <section class="server-card">
 
-        <div class="server-title">
-            Counter-Strike 1.6 Server
+        <div class="server-title" id="serverName">
+            Suxna Public ® | BALKAN |
         </div>
 
-        <div class="server-ip">
+        <div class="server-ip" onclick="copyIP()" title="Klikni za kopiranje">
             185.211.103.141:3076
         </div>
 
-        <div class="status">
-            🟢 SERVER ONLINE
+        <div class="status" id="serverStatus">
+            🟡 PROVERA SERVERA...
         </div>
 
         <div class="stats">
 
             <div class="stat">
                 <div class="stat-title">Igrači</div>
-                <div class="stat-value">-- / --</div>
+                <div class="stat-value players-number" id="players">
+                    -- / --
+                </div>
             </div>
 
             <div class="stat">
                 <div class="stat-title">Mapa</div>
-                <div class="stat-value">de_dust2</div>
+                <div class="stat-value" id="map">
+                    --
+                </div>
             </div>
 
             <div class="stat">
                 <div class="stat-title">Igra</div>
-                <div class="stat-value">CS 1.6</div>
+                <div class="stat-value">
+                    CS 1.6
+                </div>
             </div>
 
         </div>
@@ -346,41 +354,41 @@
 
         </div>
 
+        <div class="last-update" id="lastUpdate">
+            Čekam podatke...
+        </div>
+
     </section>
+
+
+    <section class="players-card">
+
+        <h2>👥 IGRAČI NA SERVERU</h2>
+
+        <div class="players-list" id="playerList">
+            <div class="no-players">
+                Učitavanje igrača...
+            </div>
+        </div>
+
+    </section>
+
 
     <section class="vip-card">
 
-        <div class="vip-title">
-            👑 FREE VIP
+        <div class="vip-free">
+            ★ FREE VIP ★
         </div>
 
-        <div class="vip-free">
-            🆓 VIP JE BESPLATAN
-        </div>
+        <h2>VIP JE BESPLATAN</h2>
 
         <p>
-            Na Suxna Public ® VIP je potpuno besplatan.
-            Igraj, skupljaj vreme i uživaj u dodatnim pogodnostima
-            bez plaćanja.
+            Na Suxna Public ® serveru VIP je potpuno besplatan.
+            Uđi na server, igraj i uživaj u dodatnim pogodnostima.
         </p>
 
-        <div class="vip-features">
-
-            <div class="vip-feature">
-                <span>✓</span> Besplatan VIP
-            </div>
-
-            <div class="vip-feature">
-                <span>✓</span> Bez plaćanja
-            </div>
-
-            <div class="vip-feature">
-                <span>✓</span> CS 1.6
-            </div>
-
-        </div>
-
     </section>
+
 
     <section class="info">
 
@@ -402,9 +410,172 @@
 
 </div>
 
+
 <footer>
-    © 2026 <strong>Suxna Public ® | BALKAN |</strong> — All Rights Reserved
+    © 2026 Suxna Public ® | BALKAN | — All Rights Reserved
 </footer>
+
+
+<script>
+
+const API_URL = "https://sirmium-api.onrender.com/api/status";
+
+
+async function loadServerStatus() {
+
+    const statusElement = document.getElementById("serverStatus");
+    const playersElement = document.getElementById("players");
+    const mapElement = document.getElementById("map");
+    const serverNameElement = document.getElementById("serverName");
+    const playerListElement = document.getElementById("playerList");
+    const lastUpdateElement = document.getElementById("lastUpdate");
+
+    try {
+
+        const response = await fetch(API_URL, {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("API error");
+        }
+
+        const data = await response.json();
+
+
+        if (data.online === true) {
+
+            statusElement.textContent = "🟢 SERVER ONLINE";
+            statusElement.classList.remove("offline");
+
+            playersElement.textContent =
+                `${data.players} / ${data.max_players}`;
+
+            mapElement.textContent =
+                data.map || "-";
+
+            serverNameElement.textContent =
+                data.hostname || "Suxna Public ® | BALKAN |";
+
+
+            playerListElement.innerHTML = "";
+
+
+            if (data.player_list && data.player_list.length > 0) {
+
+                data.player_list.forEach((player) => {
+
+                    const playerElement = document.createElement("div");
+
+                    playerElement.className = "player";
+
+                    playerElement.innerHTML = `
+                        <span class="player-name">
+                            ${escapeHTML(player.name)}
+                        </span>
+
+                        <span class="player-score">
+                            ${player.score} fragova
+                        </span>
+                    `;
+
+                    playerListElement.appendChild(playerElement);
+
+                });
+
+            } else {
+
+                playerListElement.innerHTML = `
+                    <div class="no-players">
+                        Trenutno nema igrača na serveru.
+                    </div>
+                `;
+
+            }
+
+
+            const now = new Date();
+
+            lastUpdateElement.textContent =
+                "Poslednje ažuriranje: " +
+                now.toLocaleTimeString("sr-RS");
+
+        } else {
+
+            setOffline();
+
+        }
+
+    } catch (error) {
+
+        console.error("Greška:", error);
+
+        setOffline();
+
+    }
+}
+
+
+function setOffline() {
+
+    document.getElementById("serverStatus").textContent =
+        "🔴 SERVER OFFLINE";
+
+    document.getElementById("serverStatus")
+        .classList.add("offline");
+
+    document.getElementById("players").textContent =
+        "0 / 0";
+
+    document.getElementById("map").textContent =
+        "-";
+
+    document.getElementById("playerList").innerHTML = `
+        <div class="no-players">
+            Server trenutno nije dostupan.
+        </div>
+    `;
+
+    document.getElementById("lastUpdate").textContent =
+        "Nije moguće dobiti podatke sa servera.";
+}
+
+
+function escapeHTML(text) {
+
+    const div = document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+}
+
+
+function copyIP() {
+
+    const ip = "185.211.103.141:3076";
+
+    navigator.clipboard.writeText(ip).then(() => {
+
+        alert("IP servera je kopiran: " + ip);
+
+    }).catch(() => {
+
+        alert("IP servera: " + ip);
+
+    });
+
+}
+
+
+// Prvo učitavanje
+loadServerStatus();
+
+
+// Automatsko osvežavanje svakih 15 sekundi
+setInterval(loadServerStatus, 15000);
+
+</script>
 
 </body>
 </html>
