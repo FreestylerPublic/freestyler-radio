@@ -1,0 +1,275 @@
+```html
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Suxna Public ® | BALKAN |</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.88)),
+                radial-gradient(circle at top, #3a0000, #090909 55%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 70px 20px 40px;
+        }
+
+        .logo {
+            font-size: 52px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #ff2020;
+            text-shadow:
+                0 0 10px rgba(255, 0, 0, 0.7),
+                0 0 30px rgba(255, 0, 0, 0.35);
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            color: #cccccc;
+            font-size: 18px;
+            letter-spacing: 4px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .server-card {
+            background: rgba(15, 15, 15, 0.94);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0,0,0,0.7);
+        }
+
+        .server-title {
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .server-ip {
+            color: #aaa;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 9px 20px;
+            border-radius: 30px;
+            background: rgba(0, 255, 100, 0.12);
+            border: 1px solid #00ff66;
+            color: #00ff66;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .stat {
+            min-width: 170px;
+            background: #191919;
+            border: 1px solid #292929;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .stat-title {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+            background: #d90000;
+            border: 1px solid #ff3030;
+            transition: 0.25s;
+        }
+
+        .button:hover {
+            background: #ff2020;
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(255,0,0,0.4);
+        }
+
+        .button.discord {
+            background: #5865f2;
+            border-color: #7280ff;
+        }
+
+        .button.discord:hover {
+            background: #7280ff;
+            box-shadow: 0 0 20px rgba(88,101,242,0.5);
+        }
+
+        .info {
+            margin-top: 25px;
+            background: rgba(15,15,15,0.94);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .info h2 {
+            color: #ff2020;
+            margin-bottom: 15px;
+        }
+
+        .info p {
+            color: #bbb;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 34px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .server-card {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SUXNA PUBLIC ®</div>
+    <div class="subtitle">| BALKAN |</div>
+</header>
+
+<div class="container">
+
+    <section class="server-card">
+
+        <div class="server-title">
+            Counter-Strike 1.6 Server
+        </div>
+
+        <div class="server-ip">
+            185.211.103.141:3076
+        </div>
+
+        <div class="status">
+            🟢 SERVER ONLINE
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <div class="stat-title">Igrači</div>
+                <div class="stat-value">-- / --</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-title">Mapa</div>
+                <div class="stat-value">de_dust2</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-title">Igra</div>
+                <div class="stat-value">CS 1.6</div>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <a class="button"
+               href="steam://connect/185.211.103.141:3076">
+                🎮 KONEKTUJ SE
+            </a>
+
+            <a class="button discord"
+               href="https://discord.gg/gexH9HAxdq"
+               target="_blank">
+                💬 DISCORD
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="info">
+
+        <h2>🔥 Suxna Public ® | BALKAN |</h2>
+
+        <p>
+            Dobrodošao na Suxna Public ® — Balkan CS 1.6 server.
+            Uđi na server, pozovi ekipu i uživaj u klasičnom
+            Counter-Strike 1.6 gameplay-u.
+        </p>
+
+        <br>
+
+        <p>
+            <strong>IP:</strong> 185.211.103.141:3076
+        </p>
+
+    </section>
+
+</div>
+
+<footer>
+    © 2026 Suxna Public ® | BALKAN | — All Rights Reserved
+</footer>
+
+</body>
+</html>
+```
