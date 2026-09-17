@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="sr">
 <head>
@@ -303,11 +302,11 @@
     <section class="server-card">
 
         <div class="server-title" id="serverName">
-            Suxna Public ® | BALKAN |
+            Suxna Public ® | BALKAN | [FREE VIP]
         </div>
 
         <div class="server-ip" onclick="copyIP()" title="Klikni za kopiranje">
-            185.211.103.141:3076
+            92.119.165.177:5043
         </div>
 
         <div class="status" id="serverStatus">
@@ -319,7 +318,7 @@
             <div class="stat">
                 <div class="stat-title">Igrači</div>
                 <div class="stat-value players-number" id="players">
-                    -- / --
+                    -- / 30
                 </div>
             </div>
 
@@ -342,7 +341,7 @@
         <div class="buttons">
 
             <a class="button"
-               href="steam://connect/185.211.103.141:3076">
+               href="steam://connect/92.119.165.177:5043">
                 🎮 KONEKTUJ SE
             </a>
 
@@ -392,7 +391,7 @@
 
     <section class="info">
 
-        <h2>🔥 Suxna Public ® | BALKAN |</h2>
+        <h2>🔥 Suxna Public ® | BALKAN | [FREE VIP]</h2>
 
         <p>
             Dobrodošao na Suxna Public ® — Balkan CS 1.6 server.
@@ -403,7 +402,7 @@
         <br>
 
         <p>
-            <strong>IP:</strong> 185.211.103.141:3076
+            <strong>IP:</strong> 92.119.165.177:5043
         </p>
 
     </section>
@@ -455,7 +454,7 @@ async function loadServerStatus() {
                 data.map || "-";
 
             serverNameElement.textContent =
-                data.hostname || "Suxna Public ® | BALKAN |";
+                data.hostname || "Suxna Public ® | BALKAN | [FREE VIP]";
 
 
             playerListElement.innerHTML = "";
@@ -525,7 +524,7 @@ function setOffline() {
         .classList.add("offline");
 
     document.getElementById("players").textContent =
-        "0 / 0";
+        "0 / 30";
 
     document.getElementById("map").textContent =
         "-";
@@ -553,7 +552,7 @@ function escapeHTML(text) {
 
 function copyIP() {
 
-    const ip = "185.211.103.141:3076";
+    const ip = "92.119.165.177:5043";
 
     navigator.clipboard.writeText(ip).then(() => {
 
@@ -579,4 +578,3 @@ setInterval(loadServerStatus, 15000);
 
 </body>
 </html>
-```
