@@ -142,6 +142,42 @@ h1 {
     margin-bottom: 25px;
 }
 
+.track-info {
+    margin: 20px auto 25px;
+    padding: 20px;
+    max-width: 480px;
+    background: rgba(57,255,20,.05);
+    border: 1px solid rgba(57,255,20,.25);
+    border-radius: 12px;
+}
+
+.track-label {
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+#trackTitle {
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+#listenerCount {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+#radioStatus {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: bold;
+}
+
 .equalizer {
     display: flex;
     justify-content: center;
@@ -300,6 +336,13 @@ footer {
             Najbolja muzika za Balkan. Uživaj uz nas!
         </div>
 
+        <div class="track-info">
+            <div class="track-label">NOW PLAYING</div>
+            <div id="trackTitle">Učitavanje pesme...</div>
+            <div id="listenerCount">👥 0 slušalaca</div>
+            <div id="radioStatus">Proveravam radio...</div>
+        </div>
+
         <div class="equalizer" id="equalizer">
             <span></span><span></span><span></span>
             <span></span><span></span><span></span>
@@ -383,7 +426,7 @@ async function toggleRadio() {
             await radio.play();
         } catch (error) {
             playerStatus.textContent =
-                "Greška pri povezivanju. Proveri stream ili HTTPS podršku.";
+                "Greška pri povezivanju. Moguće je da pregledač blokira HTTP stream.";
         }
 
     } else {
@@ -430,6 +473,50 @@ volume.addEventListener("input", () => {
     radio.volume = Number(volume.value);
 
 });
+
+async function updateRadioInfo() {
+
+    const track = document.getElementById("trackTitle");
+    const listeners = document.getElementById("listenerCount");
+    const status = document.getElementById("radioStatus");
+
+    try {
+
+        const response = await fetch(
+            "https://wispy-hill-bfe1.neleknezevic.workers.dev",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Worker nije dostupan");
+        }
+
+        const data = await response.json();
+
+        if (data.status !== "ONLINE") {
+            throw new Error("Radio je offline");
+        }
+
+        track.textContent = data.title || "Freestyler Radio";
+        listeners.textContent =
+            "👥 " + (data.listeners ?? 0) + " slušalaca";
+
+        status.textContent = "● RADIO ONLINE";
+        status.style.color = "#39ff14";
+
+    } catch (error) {
+
+        track.textContent = "Podaci trenutno nisu dostupni";
+        listeners.textContent = "👥 -- slušalaca";
+        status.textContent = "● STATUS NIJE DOSTUPAN";
+        status.style.color = "#ff5555";
+
+    }
+
+}
+
+updateRadioInfo();
+setInterval(updateRadioInfo, 15000);
 
 </script>
 
