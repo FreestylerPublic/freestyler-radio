@@ -1,578 +1,435 @@
+
 <!DOCTYPE html>
 <html lang="sr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Freestyler Public ® | BALKAN |</title>
+<title>Freestyler Radio ® | BALKAN</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        :root {
-            --green: #39ff14;
-            --green-dark: #20c900;
-            --black: #050505;
-            --card: rgba(10, 10, 10, 0.95);
-            --border: rgba(57, 255, 20, 0.25);
-        }
+:root {
+    --green: #39ff14;
+    --black: #050505;
+    --card: rgba(12,12,12,0.96);
+}
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background:
-                radial-gradient(circle at top, rgba(57,255,20,0.10), transparent 35%),
-                linear-gradient(180deg, #030303, #080808 50%, #020202);
-            color: white;
-            min-height: 100vh;
-        }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(57,255,20,.14), transparent 40%),
+        linear-gradient(180deg,#030303,#090909,#020202);
+    color: white;
+    min-height: 100vh;
+}
 
-        header {
-            text-align: center;
-            padding: 70px 20px 40px;
-        }
+header {
+    text-align: center;
+    padding: 65px 15px 35px;
+}
 
-        .logo {
-            font-size: 52px;
-            font-weight: 900;
-            letter-spacing: 3px;
-            color: var(--green);
-            text-shadow:
-                0 0 10px rgba(57,255,20,0.8),
-                0 0 30px rgba(57,255,20,0.45),
-                0 0 60px rgba(57,255,20,0.2);
-        }
+.logo {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--green);
+    text-shadow: 0 0 15px rgba(57,255,20,.8),
+                 0 0 40px rgba(57,255,20,.35);
+}
 
-        .subtitle {
-            margin-top: 10px;
-            color: #aaa;
-            font-size: 18px;
-            letter-spacing: 5px;
-        }
+.subtitle {
+    margin-top: 12px;
+    color: #aaa;
+    letter-spacing: 7px;
+    font-size: 17px;
+}
 
-        .container {
-            width: 90%;
-            max-width: 1000px;
-            margin: auto;
-        }
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: auto;
+}
 
-        .server-card,
-        .info,
-        .players-card,
-        .vip-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow:
-                0 0 30px rgba(0,0,0,0.8),
-                inset 0 0 25px rgba(57,255,20,0.025);
-        }
+.radio-card, .info {
+    background: var(--card);
+    border: 1px solid rgba(57,255,20,.3);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 0 35px rgba(0,0,0,.8),
+                0 0 25px rgba(57,255,20,.04);
+}
 
-        .server-card {
-            text-align: center;
-        }
+.radio-card {
+    text-align: center;
+}
 
-        .server-title {
-            font-size: 27px;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
+.radio-art {
+    width: 100%;
+    max-width: 480px;
+    height: 230px;
+    margin: 0 auto 28px;
+    border-radius: 15px;
+    background:
+        radial-gradient(circle,rgba(57,255,20,.22),transparent 55%),
+        linear-gradient(135deg,#101010,#030303);
+    border: 1px solid rgba(57,255,20,.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
 
-        .server-ip {
-            color: #999;
-            font-size: 16px;
-            margin-bottom: 25px;
-            cursor: pointer;
-        }
+.radio-icon {
+    font-size: 75px;
+    filter: drop-shadow(0 0 20px #39ff14);
+}
 
-        .server-ip:hover {
-            color: var(--green);
-        }
+.radio-art-title {
+    margin-top: 15px;
+    color: var(--green);
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
 
-        .status {
-            display: inline-block;
-            padding: 9px 20px;
-            border-radius: 30px;
-            font-weight: bold;
-            margin-bottom: 30px;
-            border: 1px solid var(--green);
-            color: var(--green);
-            background: rgba(57,255,20,0.10);
-            box-shadow: 0 0 15px rgba(57,255,20,0.12);
-        }
+.radio-art-subtitle {
+    color: #999;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-top: 8px;
+}
 
-        .status.offline {
-            color: #ff3333;
-            border-color: #ff3333;
-            background: rgba(255,0,0,0.08);
-            box-shadow: 0 0 15px rgba(255,0,0,0.10);
-        }
+.live {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 22px;
+    border: 1px solid var(--green);
+    border-radius: 30px;
+    color: var(--green);
+    background: rgba(57,255,20,.08);
+    font-weight: bold;
+    margin-bottom: 25px;
+}
 
-        .stats {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-bottom: 30px;
-        }
+.live-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--green);
+    animation: pulse 1.3s infinite;
+}
 
-        .stat {
-            min-width: 180px;
-            background: #101010;
-            border: 1px solid #242424;
-            border-radius: 10px;
-            padding: 20px;
-        }
+@keyframes pulse {
+    50% { opacity: .3; }
+}
 
-        .stat-title {
-            color: #777;
-            font-size: 13px;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
+h1 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
 
-        .stat-value {
-            font-size: 22px;
-            font-weight: bold;
-            color: white;
-        }
+.description {
+    color: #888;
+    margin-bottom: 25px;
+}
 
-        .players-number {
-            color: var(--green);
-        }
+.equalizer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    height: 38px;
+    margin-bottom: 25px;
+}
 
-        .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
+.equalizer span {
+    width: 5px;
+    height: 10px;
+    background: var(--green);
+    border-radius: 5px;
+}
 
-        .button {
-            display: inline-block;
-            padding: 14px 28px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            color: #000;
-            background: var(--green);
-            border: 1px solid var(--green);
-            transition: 0.25s;
-            box-shadow: 0 0 15px rgba(57,255,20,0.18);
-        }
+.equalizer.playing span {
+    animation: sound .6s infinite alternate;
+}
 
-        .button:hover {
-            background: #6aff4d;
-            transform: translateY(-2px);
-            box-shadow: 0 0 25px rgba(57,255,20,0.45);
-        }
+.equalizer span:nth-child(2n) { animation-delay: .2s; }
+.equalizer span:nth-child(3n) { animation-delay: .4s; }
 
-        .button.discord {
-            color: white;
-            background: #5865f2;
-            border-color: #7280ff;
-            box-shadow: none;
-        }
+@keyframes sound {
+    from { height: 7px; }
+    to { height: 35px; }
+}
 
-        .button.discord:hover {
-            background: #7280ff;
-            box-shadow: 0 0 20px rgba(88,101,242,0.5);
-        }
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
 
-        .info,
-        .vip-card,
-        .players-card {
-            margin-top: 25px;
-        }
+.play-button {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: none;
+    background: var(--green);
+    color: black;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(57,255,20,.3);
+    transition: .2s;
+}
 
-        .info h2,
-        .vip-card h2,
-        .players-card h2 {
-            color: var(--green);
-            margin-bottom: 15px;
-        }
+.play-button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px rgba(57,255,20,.6);
+}
 
-        .info p {
-            color: #bbb;
-            line-height: 1.7;
-        }
+.volume {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--green);
+}
 
-        .vip-card {
-            text-align: center;
-        }
+.volume input {
+    width: 110px;
+    accent-color: var(--green);
+    cursor: pointer;
+}
 
-        .vip-free {
-            display: inline-block;
-            color: var(--green);
-            border: 1px solid var(--green);
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            box-shadow: 0 0 15px rgba(57,255,20,0.15);
-        }
+.player-status {
+    margin-top: 22px;
+    color: #888;
+    font-size: 13px;
+}
 
-        .vip-card p {
-            color: #bbb;
-            line-height: 1.7;
-        }
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
 
-        .players-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
+.button {
+    padding: 14px 27px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .2s;
+}
 
-        .player {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #101010;
-            border: 1px solid #222;
-            border-radius: 8px;
-            padding: 12px 15px;
-        }
+.discord {
+    background: #5865f2;
+    color: white;
+}
 
-        .player-name {
-            color: white;
-            font-weight: bold;
-        }
+.discord:hover {
+    background: #7280ff;
+    transform: translateY(-2px);
+}
 
-        .player-score {
-            color: var(--green);
-        }
+.info {
+    margin-top: 25px;
+    text-align: center;
+}
 
-        .no-players {
-            text-align: center;
-            color: #777;
-            padding: 10px;
-        }
+.info h2 {
+    color: var(--green);
+    margin-bottom: 15px;
+}
 
-        .last-update {
-            margin-top: 15px;
-            text-align: center;
-            color: #555;
-            font-size: 12px;
-        }
+.info p {
+    color: #aaa;
+    line-height: 1.8;
+}
 
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: #555;
-            font-size: 13px;
-        }
+footer {
+    text-align: center;
+    padding: 40px 15px;
+    color: #555;
+    font-size: 13px;
+}
 
-        @media (max-width: 600px) {
-
-            .logo {
-                font-size: 34px;
-            }
-
-            .subtitle {
-                font-size: 14px;
-            }
-
-            .server-card,
-            .info,
-            .players-card,
-            .vip-card {
-                padding: 25px 15px;
-            }
-
-            .stat {
-                width: 100%;
-            }
-        }
-    </style>
+@media(max-width:600px) {
+    .logo { font-size: 31px; }
+    .subtitle { font-size: 13px; }
+    .radio-card,.info { padding: 22px 15px; }
+    h1 { font-size: 23px; }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">FREESTYLER PUBLIC ®</div>
-    <div class="subtitle">| BALKAN |</div>
+    <div class="logo">FREESTYLER RADIO ®</div>
+    <div class="subtitle">BALKAN</div>
 </header>
 
 <div class="container">
 
-    <section class="server-card">
+    <section class="radio-card">
 
-        <div class="server-title" id="serverName">
-            Freestyler Public ® | BALKAN | [FREE VIP] | Community | CS1.6 |
+        <div class="radio-art">
+            <div class="radio-icon">🎧</div>
+            <div class="radio-art-title">FREESTYLER RADIO</div>
+            <div class="radio-art-subtitle">MUSIC NEVER STOPS</div>
         </div>
 
-        <div class="server-ip" onclick="copyIP()" title="Klikni za kopiranje">
-            93.115.106.210:5654
+        <div class="live">
+            <span class="live-dot"></span>
+            RADIO 24/7
         </div>
 
-        <div class="status" id="serverStatus">
-            🟡 PROVERA SERVERA...
+        <h1>FREESTYLER PUBLIC RADIO</h1>
+
+        <div class="description">
+            Najbolja muzika za Balkan. Uživaj uz nas!
         </div>
 
-        <div class="stats">
+        <div class="equalizer" id="equalizer">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
 
-            <div class="stat">
-                <div class="stat-title">Igrači</div>
-                <div class="stat-value players-number" id="players">
-                    -- / 30
-                </div>
+        <div class="controls">
+
+            <button class="play-button" id="playButton"
+                    onclick="toggleRadio()">▶</button>
+
+            <div class="volume">
+                🔊
+                <input type="range" id="volume"
+                       min="0" max="1" step="0.01" value="0.7">
             </div>
 
-            <div class="stat">
-                <div class="stat-title">Mapa</div>
-                <div class="stat-value" id="map">
-                    --
-                </div>
-            </div>
+        </div>
 
-            <div class="stat">
-                <div class="stat-title">Igra</div>
-                <div class="stat-value">
-                    CS 1.6
-                </div>
-            </div>
-
+        <div class="player-status" id="playerStatus">
+            Pritisni PLAY za slušanje radija.
         </div>
 
         <div class="buttons">
 
-            <a class="button"
-               href="steam://connect/93.115.106.210:5654">
-                🎮 KONEKTUJ SE
-            </a>
-
             <a class="button discord"
-               href="https://discord.com/invite/gexH9HAxdq"
-               target="_blank">
-                💬 DISCORD
+               href="https://discord.gg/PaHNVAB4sD"
+               target="_blank"
+               rel="noopener noreferrer">
+                💬 PRIDRUŽI SE DISCORDU
             </a>
 
         </div>
 
-        <div class="last-update" id="lastUpdate">
-            Čekam podatke...
-        </div>
-
     </section>
-
-
-    <section class="players-card">
-
-        <h2>👥 IGRAČI NA SERVERU</h2>
-
-        <div class="players-list" id="playerList">
-            <div class="no-players">
-                Učitavanje igrača...
-            </div>
-        </div>
-
-    </section>
-
-
-    <section class="vip-card">
-
-        <div class="vip-free">
-            ★ FREE VIP ★
-        </div>
-
-        <h2>VIP JE BESPLATAN</h2>
-
-        <p>
-            Na Freestyler Public ® serveru VIP je potpuno besplatan.
-            Uđi na server, igraj i uživaj u dodatnim pogodnostima.
-        </p>
-
-    </section>
-
 
     <section class="info">
 
-        <h2>🔥 Freestyler Public ® | BALKAN | [FREE VIP] | Community | CS1.6 |</h2>
+        <h2>🎵 DOBRODOŠAO NA FREESTYLER RADIO</h2>
 
         <p>
-            Dobrodošao na Freestyler Public ® — Balkan CS 1.6 server.
-            Uđi na server, pozovi ekipu i uživaj u klasičnom
-            Counter-Strike 1.6 gameplay-u.
-        </p>
+            Freestyler Radio je mesto za ljubitelje dobre muzike
+            i Balkan zajednice.
 
-        <br>
-
-        <p>
-            <strong>IP:</strong> 93.115.106.210:5654
+            Slušaj nas 24 sata dnevno, 7 dana u nedelji.
+            Pozovi prijatelje i pridruži nam se na Discordu!
         </p>
 
     </section>
 
 </div>
 
-
 <footer>
-    © 2026 Freestyler Public ® | BALKAN | — All Rights Reserved
+    © 2026 Freestyler Radio ® | BALKAN | All Rights Reserved
 </footer>
 
+<audio id="radio" preload="none">
+    <source src="http://109.234.74.169:6163/autodj"
+            type="audio/mpeg">
+</audio>
 
 <script>
 
-const API_URL = "https://sirmium-api.onrender.com/api/status";
+const radio = document.getElementById("radio");
+const playButton = document.getElementById("playButton");
+const playerStatus = document.getElementById("playerStatus");
+const equalizer = document.getElementById("equalizer");
+const volume = document.getElementById("volume");
 
+radio.volume = 0.7;
 
-async function loadServerStatus() {
+async function toggleRadio() {
 
-    const statusElement = document.getElementById("serverStatus");
-    const playersElement = document.getElementById("players");
-    const mapElement = document.getElementById("map");
-    const serverNameElement = document.getElementById("serverName");
-    const playerListElement = document.getElementById("playerList");
-    const lastUpdateElement = document.getElementById("lastUpdate");
+    if (radio.paused) {
 
-    try {
+        playerStatus.textContent = "Povezivanje sa Freestyler Radiom...";
 
-        const response = await fetch(API_URL, {
-            cache: "no-store"
-        });
-
-        if (!response.ok) {
-            throw new Error("API error");
+        try {
+            await radio.play();
+        } catch (error) {
+            playerStatus.textContent =
+                "Greška pri povezivanju. Proveri stream ili HTTPS podršku.";
         }
 
-        const data = await response.json();
+    } else {
 
-
-        if (data.online === true) {
-
-            statusElement.textContent = "🟢 SERVER ONLINE";
-            statusElement.classList.remove("offline");
-
-            playersElement.textContent =
-                `${data.players} / ${data.max_players}`;
-
-            mapElement.textContent =
-                data.map || "-";
-
-            serverNameElement.textContent =
-                data.hostname || "Freestyler Public ® | BALKAN | [FREE VIP] | Community | CS1.6 |";
-
-
-            playerListElement.innerHTML = "";
-
-
-            if (data.player_list && data.player_list.length > 0) {
-
-                data.player_list.forEach((player) => {
-
-                    const playerElement = document.createElement("div");
-
-                    playerElement.className = "player";
-
-                    playerElement.innerHTML = `
-                        <span class="player-name">
-                            ${escapeHTML(player.name)}
-                        </span>
-
-                        <span class="player-score">
-                            ${player.score} fragova
-                        </span>
-                    `;
-
-                    playerListElement.appendChild(playerElement);
-
-                });
-
-            } else {
-
-                playerListElement.innerHTML = `
-                    <div class="no-players">
-                        Trenutno nema igrača na serveru.
-                    </div>
-                `;
-
-            }
-
-
-            const now = new Date();
-
-            lastUpdateElement.textContent =
-                "Poslednje ažuriranje: " +
-                now.toLocaleTimeString("sr-RS");
-
-        } else {
-
-            setOffline();
-
-        }
-
-    } catch (error) {
-
-        console.error("Greška:", error);
-
-        setOffline();
+        radio.pause();
 
     }
-}
-
-
-function setOffline() {
-
-    document.getElementById("serverStatus").textContent =
-        "🔴 SERVER OFFLINE";
-
-    document.getElementById("serverStatus")
-        .classList.add("offline");
-
-    document.getElementById("players").textContent =
-        "0 / 30";
-
-    document.getElementById("map").textContent =
-        "-";
-
-    document.getElementById("playerList").innerHTML = `
-        <div class="no-players">
-            Server trenutno nije dostupan.
-        </div>
-    `;
-
-    document.getElementById("lastUpdate").textContent =
-        "Nije moguće dobiti podatke sa servera.";
-}
-
-
-function escapeHTML(text) {
-
-    const div = document.createElement("div");
-
-    div.textContent = text;
-
-    return div.innerHTML;
-}
-
-
-function copyIP() {
-
-    const ip = "93.115.106.210:5654";
-
-    navigator.clipboard.writeText(ip).then(() => {
-
-        alert("IP servera je kopiran: " + ip);
-
-    }).catch(() => {
-
-        alert("IP servera: " + ip);
-
-    });
 
 }
 
+radio.addEventListener("playing", () => {
 
-// Prvo učitavanje
-loadServerStatus();
+    playButton.textContent = "❚❚";
+    playerStatus.textContent = "Uživo slušaš Freestyler Radio!";
+    equalizer.classList.add("playing");
 
+});
 
-// Automatsko osvežavanje svakih 15 sekundi
-setInterval(loadServerStatus, 15000);
+radio.addEventListener("pause", () => {
+
+    playButton.textContent = "▶";
+    playerStatus.textContent = "Radio je pauziran.";
+    equalizer.classList.remove("playing");
+
+});
+
+radio.addEventListener("waiting", () => {
+
+    playerStatus.textContent = "Učitavanje radio signala...";
+
+});
+
+radio.addEventListener("error", () => {
+
+    playButton.textContent = "▶";
+    playerStatus.textContent =
+        "Radio stream nije dostupan. Pokušaj ponovo.";
+    equalizer.classList.remove("playing");
+
+});
+
+volume.addEventListener("input", () => {
+
+    radio.volume = Number(volume.value);
+
+});
 
 </script>
 
